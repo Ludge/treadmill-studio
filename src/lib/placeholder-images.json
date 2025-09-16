@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-treadmill",
+      "description": "A person running on a treadmill in a modern gym.",
+      "imageUrl": "https://picsum.photos/seed/treadmill/1200/600",
+      "imageHint": "treadmill running"
+    }
+  ]
 }
