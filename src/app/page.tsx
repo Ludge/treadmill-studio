@@ -4,12 +4,25 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useWorkouts } from '@/lib/hooks/useWorkouts';
-import { ArrowRight, History, PlusCircle, Rocket } from 'lucide-react';
+import { ArrowRight, History, PlusCircle, Rocket, MoreVertical, Pencil, Trash2 } from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useRouter } from 'next/navigation';
+
 
 export default function Home() {
-  const { workouts } = useWorkouts();
+  const { workouts, deleteWorkout } = useWorkouts();
+  const router = useRouter();
 
   const quickStartWorkout = workouts.find(w => w.name === 'Quick Start') || workouts[0];
+  
+  const handleEdit = (id: string) => {
+    router.push(`/workouts/edit/${id}`);
+  };
 
   return (
     <div className="container mx-auto p-4 md:p-8">
@@ -55,10 +68,31 @@ export default function Home() {
             {workouts.map((workout) => (
               <Card key={workout.id} className="flex flex-col">
                 <CardHeader>
-                  <CardTitle className="font-headline">{workout.name}</CardTitle>
-                  <CardDescription>
-                    {workout.intervals.length} intervals
-                  </CardDescription>
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <CardTitle className="font-headline">{workout.name}</CardTitle>
+                      <CardDescription>
+                        {workout.intervals.length} intervals
+                      </CardDescription>
+                    </div>
+                     <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon">
+                          <MoreVertical className="h-5 w-5" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleEdit(workout.id)}>
+                          <Pencil className="mr-2 h-4 w-4" />
+                          Edit
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => deleteWorkout(workout.id)} className="text-destructive">
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Delete
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
                 </CardHeader>
                 <CardContent className="flex-grow">
                   <div className="text-sm text-muted-foreground">
